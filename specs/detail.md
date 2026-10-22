@@ -1,256 +1,227 @@
-﻿# 暮光咖啡單頁網站｜逆向詳細規格
+﻿# 藍圖咖啡 Blueprint Coffee｜完整網頁規格
 
-> 規格來源：`WebPage_11515156/onepage/index.html`（讀取日期：2026-10-22）  
-> 文件用途：記錄目前 HTML、CSS、JavaScript 與頁面文案的實際狀態，作為後續修改與重製的基準。規格描述的是前端現況；不代表已具備真正的訂單、付款、物流或電子報服務。
+> 規格來源：`WebPage_11515156/docs/index.html`（依目前開啟檔案逆向整理）  
+> 用途：提供後續精確修改、重製與檢視網站內容的依據。描述以 HTML、CSS、JavaScript 的現況為準；預約表單目前僅為前端示意。
 
 ## 1. 專案概要
 
 | 項目 | 現況 |
 |---|---|
-| 品牌 | 暮光咖啡 Twilight Coffee |
-| 網站型態 | 繁體中文單頁品牌介紹、咖啡知識、商品目錄及購物流程示範 |
-| 目標受眾 | 手沖咖啡愛好者與希望依產區、處理法、焙度挑選日常咖啡豆的消費者 |
-| 頁面目標 | 建立品牌印象、介紹咖啡豆、呈現商品、提供風味篩選與沖煮計算，並以探索組和購物車示範促購流程 |
-| 實作 | 單一 HTML5 檔案，CSS 與原生 JavaScript 內嵌；無建置流程、無外部 JS 套件 |
-| 外部資源 | Google Fonts：Cinzel、Noto Sans TC、Noto Serif TC；圖片主要取自 Unsplash |
-| 狀態保存 | 無；購物車與表單操作只存在目前頁面記憶體中，重整後重置 |
-| 頁面檔案 | `WebPage_11515156/onepage/index.html` |
+| 品牌 | 藍圖咖啡 Blueprint Coffee |
+| 網站主張 | 精準手沖、誠實風味；將豆子與沖煮參數視為可被量測與重複驗證的工藝 |
+| 網站型態 | 繁體中文單頁品牌形象、咖啡沖煮教育、精選豆單及體驗預約入口 |
+| 目標對象 | 手沖咖啡愛好者、希望理解沖煮參數的消費者與體驗課潛在學員 |
+| 主要目標 | 說明品牌理念及沖煮流程、展示本季咖啡豆、引導訪客預約週末手沖體驗課 |
+| 技術 | 單一 HTML5 檔案，內嵌 CSS 與原生 JavaScript；無後端、框架或建置工具 |
+| 外部資源 | Google Fonts：Fraunces、Work Sans、IBM Plex Mono；沒有外部圖片，Hero 示意圖以 inline SVG 繪製 |
+| 來源檔案 | `WebPage_11515156/docs/index.html` |
 
-## 2. 文件頭與設計系統
+## 2. 網頁設定與設計系統
 
 ### 2.1 HTML head
 
-- 語言為 `zh-TW`，字元編碼 UTF-8，viewport 設為裝置寬度及初始縮放 1。
-- Title：`暮光咖啡 Twilight Coffee ｜ 手沖咖啡豆介紹與嚴選專門店`。
-- Meta description 介紹品牌手沖咖啡豆及產區、處理法等內容。
-- 透過 Google Fonts 載入 Cinzel 600/700、Noto Sans TC 300/400/500/600/700、Noto Serif TC 500/600/700/900，並對 fonts.googleapis.com、fonts.gstatic.com 做 preconnect。
-- 網站可在沒有建置工具的情況下直接以瀏覽器開啟；離線時外部字體及圖片可能無法載入。
+- 語言：`zh-Hant`；字元編碼 UTF-8；viewport 使用裝置寬度，初始縮放 1。
+- Title：`藍圖咖啡 Blueprint Coffee ── 精準手沖,誠實風味`。
+- 載入 Google Fonts：Fraunces（可變 optical size 9–144，weight 400–700）、Work Sans（300/400/500/600）、IBM Plex Mono（400/500）。
+- 對 Google Fonts 網域設定 preconnect。離線時會退回各字體族的 generic fallback。
 
-### 2.2 字體與全域樣式
+### 2.2 色彩變數
 
-- 內文、按鈕與表單使用 Noto Sans TC；中文主標題與品牌中文字樣使用 Noto Serif TC；Cinzel 用於英文眉標、部分數字與價格。
-- CSS reset 將所有元素及偽元素設為 `box-sizing: border-box`，並清除 margin、padding。
-- HTML 平滑捲動、根字級 16px。Body 行高 1.7、背景 `#f7faf8`、水平溢位隱藏、字體平滑。
-- 共用 `.container` 寬度為 `min(1200px, calc(100% - 48px))` 並置中；`.section` 預設上下留白 95px。
-- 共用眉標 `.eyebrow` 使用大寫英文字、Cinzel、0.2em 字距及左右裝飾短線；amber 變體使用琥珀色。
-- 區塊標題 `.section-title` 使用 Noto Serif TC，大小 `clamp(1.9rem, 3.4vw, 2.6rem)`；區塊說明最大寬 660px 並置中。
-- 共用按鈕 `.btn` 是 inline-flex，預設 padding 13px 30px；提供綠色漸層、琥珀金漸層、淺色描邊、綠色描邊四種樣式。Hover 有顏色、陰影與向上位移效果。
-
-### 2.3 色彩 Token
-
-| CSS 變數 | 色碼 | 常見用途 |
+| CSS 變數 | 色碼/值 | 用途 |
 |---|---|---|
-| `--twilight-forest` | `#143321` | 深森林綠、標題與品牌深色區 |
-| `--twilight-dark` | `#0d2216` | 導覽、深色背景與文字 |
-| `--primary-green` | `#204e33` | 主要綠色按鈕、價格與強調 |
-| `--olive-green` | `#356747` | 次要綠、眉標及互動狀態 |
-| `--sage-accent` | `#5b926f` | 鼠尾草綠、邊框與柔和強調 |
-| `--mint-light` | `#eaf3ed` | 淺薄荷底色 |
-| `--mint-soft` | `#f2f7f4` | 卡片、規格與表單底色 |
-| `--dusk-amber` | `#d89f3d` | 琥珀金 CTA、價格、徽章 |
-| `--dusk-amber-hover` | `#bf892e` | 金色互動狀態 |
-| `--dusk-cream` | `#faf5ea` | 暖奶油輔助色 |
-| `--bg-white` | `#fff` | 白底 |
-| `--bg-light` | `#f7faf8` | 淺色頁面背景 |
-| `--bg-card` | `#fff` | 卡片底色 |
-| `--border-light` | `#e0eae2` | 淺色邊線 |
-| `--text-main` | `#182b20` | 主內文 |
-| `--text-muted` | `#577061` | 次要說明 |
-| `--text-light` | `#f2f7f3` | 淺色文字 |
-| `--text-white` | `#fff` | 白色文字 |
+| `--ink-black` | `#081A2E` | 深藍黑、導覽、CTA、Footer |
+| `--blueprint` | `#0E2A47` | 藍圖深藍區域及 Hero 底色 |
+| `--blueprint-line` | `#3E6E96` | 藍圖線條、邊框 |
+| `--blueprint-line-soft` | `rgba(94,155,197,0.28)` | 輔助格線與分隔線 |
+| `--paper` | `#F3EEE2` | 暖紙色、頁面底色及深底文字 |
+| `--paper-dim` | `#E7E0CE` | 引言區底色 |
+| `--brass` | `#B8863B` | 黃銅金、主要按鈕與強調 |
+| `--brass-light` | `#D2A662` | 淺金 hover、Hero 強調字 |
+| `--sky` | `#6FA8DC` | 天藍輔助色、眉標及示意圖標註 |
+| `--ink-on-paper` | `#182A38` | 紙色背景上的深色文字 |
+| `--max-w` | `1180px` | 主要內容最大寬度 |
 
-另有綠色透明陰影三級、圓角 6px/12px/20px/9999px，以及 0.3 秒 cubic-bezier 共用轉場。品牌整體為森林綠、薄荷綠、白色與琥珀金，傳達溫暖、自然、手作精品感。
+整體採「工程藍圖 + 暖紙 + 黃銅」方向。Hero 與沖煮流程區使用深藍格線；紙色區域承載品牌與商品內容；等寬字體和尺寸標註營造實驗室、規格圖的閱讀感。
 
-## 3. 資訊架構與區塊順序
+### 2.3 字體與全域元件
+
+- 內文使用 Work Sans；主標題及 h1/h2/h3 使用 Fraunces；眉標、參數、規格數字使用 IBM Plex Mono。
+- 全域 margin/padding 歸零、`box-sizing: border-box`；HTML 平滑捲動；Body 紙色底、文字色 `--ink-on-paper`、行高 1.6、字體平滑。
+- `.container` 最大寬 1180px，水平 padding 32px，置中。
+- `.eyebrow` 12.5px 等寬字、大寫、0.18em 字距，前方有 22px 細線。
+- `h1,h2,h3` 使用 Fraunces 600、行高 1.15、字距 -0.01em。
+- `.btn` inline-flex，padding 14px 26px、2px 圓角、Work Sans 15px；主按鈕為黃銅底深藍字，ghost 為透明底描邊。主按鈕 hover 變淺金並微幅上移。
+- `.btn:focus-visible` 有 2px 天藍外框與 3px offset，具明確鍵盤焦點樣式。
+
+## 3. 資訊架構與錨點
 
 ```text
 body
-├── .top-bar：公告及快速連結
-├── nav#navbar：品牌、主導覽、購物車與選購 CTA
-├── header.hero：品牌主張、CTA、數據與推薦豆卡
-├── section#beans-guide：咖啡知識與包裝資訊示例
-├── section#beans-catalog：六款商品及風味篩選
-├── section#pour-calc：粉水比計算器與三步沖煮說明
-├── section#starter-flight：四款探索組促銷
-├── section#reviews：三則顧客評價
-├── section#faq：四個常見問題
-├── footer#contact：品牌、系列連結、學堂、電子報與聯絡資訊
-├── #cartOverlay + aside#cartDrawer：購物車遮罩與側欄
-├── #toastMsg：操作提示
-└── #orderModal：前端結帳完成示意視窗
+├── header（sticky 導覽列）
+│   └── nav：品牌文字標誌、行動選單按鈕、導覽連結
+├── section#top.hero：品牌主張、CTA、V60 手沖藍圖 SVG
+├── section#about：品牌理念與規格表
+├── section#process：五階段沖煮流程
+├── section#beans：本季精選三款豆單
+├── section#quote：顧客引言
+├── section#cta：手沖體驗預約表單
+└── footer：地址、營業時間、站內連結、Email、社群及版權
 ```
 
-錨點：`#beans-guide`、`#beans-catalog`、`#pour-calc`、`#starter-flight`、`#reviews`、`#faq`、`#contact`。頁面主內容目前沒有 `<main>` 包覆。
+錨點對照：`#top` 回到首屏、`#about` 品牌故事、`#process` 沖煮藍圖、`#beans` 精選豆單、`#quote` 顧客回饋、`#cta` 預約體驗。所有內容直接位於 body，沒有 `<main>` 元素。
 
-## 4. 區塊規格
+## 4. 區塊詳細規格
 
-### 4.1 公告列與導覽列
+### 4.1 導覽列
 
-- 公告列深色底（`#091a10`），左側有「日常嚴選」徽章、品牌定位文案及全館滿 NT$800 免運訊息；右側連至咖啡豆介紹、當季豆單、沖煮計算機。
-- 導覽列 sticky top 0、z-index 1000，深綠半透明底及 12px 背景模糊，底部有綠色透明細線。
-- 品牌標誌由綠金漸層圓形 SVG 圖案及中英文字組成。
-- 桌面導覽項目：咖啡豆介紹、熱銷豆款、手沖計算機、初嚐探索組、愛好者評價、常見問題。
-- 右側有圓形購物車按鈕（顯示即時件數）及琥珀色「立即選購」按鈕。
-- 768px 以下主導覽 `.nav-links` 隱藏，現況未提供漢堡選單替代。
+- 使用語意 `<header>`，固定於頁面頂端的 sticky header；`top:0`、`z-index:50`、深藍黑半透明背景、6px backdrop blur、藍色透明底線。
+- 左側文字 Logo：「藍圖咖啡」及小型英文 `BLUEPRINT COFFEE`，點擊前往 `#top`。
+- 桌面導覽連結：品牌故事、沖煮藍圖、精選豆單、顧客回饋、立即預約。
+- 860px 以下顯示 ☰ 按鈕，隱藏導覽列為頂部展開的深色直向選單；按鈕使用 `aria-expanded` 表示狀態，選單連結點擊後收合。
 
-### 4.2 Hero 首屏
+### 4.2 Hero 首屏 `#top`
 
-- 使用最小高度 85vh，深綠多層漸層覆蓋 Unsplash 咖啡背景圖，白色文字，左右雙欄。
-- 左欄：手沖愛好者定位標籤；主標「暮色漸濃，咖啡飄香／每一口手沖都是溫潤治癒」，第二行局部琥珀金；品牌理念說明；「閱讀咖啡豆圖鑑」與「選購日常手沖豆」兩顆 CTA。
-- 左欄底部三個數據：NT$280+ 親民中階莊園豆、100% 當季新鮮採收履歷豆、48hr 排程鮮烘快速宅配。
-- 右欄為半透明深綠玻璃效果推薦卡，展示衣索比亞耶加雪菲潔蒂普 G1，圖片、推薦徽章、處理法/焙度/海拔、風味標籤、NT$340/200g 與加入購物車按鈕。
-- 卡片 hover 時上移、邊框轉金色、圖片放大。
+- 深藍底，疊加水平與垂直間距 44px 的細藍格線；紙色文字。桌面左右雙欄，左欄略寬，區塊上下 padding 96px/110px。
+- 左側 eyebrow：`SPECIALTY POUR-OVER LAB`，天藍色。
+- 主標：`手沖,是一門／可以量測的工藝。`，其中「量測」以淺黃銅色呈現。主標大小 `clamp(34px,4.6vw,54px)`。
+- 說明文強調產地、烘焙曲線與沖煮參數皆整理成可遵循的藍圖，萃取豆子真實風味。
+- CTA：「預約手沖體驗」連到 `#cta`；「查看沖煮藍圖」連到 `#process`。
+- 右側規格牌 `.blueprint-plate`：深藍半透明、藍色細框、四角工程標記。標題列標示 `FIG. 01 ── V60 DRIP SCHEMATIC` 與 `SCALE 1:1`。
+- 規格牌內為 inline SVG V60 濾杯/分享壺示意圖，附尺寸線與標註：高度 120mm、水溫 92°C、粉水比 1:15、悶蒸 30 秒、總萃取 2:45、圖號 `REV. 03 / SINGLE ORIGIN`。SVG 設 `role="img"` 及描述性 `aria-label`。
+- SVG 下方圖說：「每一支豆子,都有一張屬於自己的沖煮藍圖」。
+- 900px 以下 Hero 改單欄、縮小上下 padding 至 64px/76px。
 
-### 4.3 咖啡知識 `#beans-guide`
+### 4.3 品牌理念 `#about`
 
-- 白色背景，標題眉標 `COFFEE KNOWLEDGE`，主標為手沖愛好者必讀，說明產區、處理法及焙度對選豆的影響。
-- 三張桌面並排教育卡，依序介紹：
-  1. 三大處理法：水洗（乾淨明亮）、日曬（熟果甜香）、蜜處理（酸甜平衡）。
-  2. 世界產區風味：非洲、中美洲、南美與亞洲的代表性風味。
-  3. 烘焙度與參數：淺焙 90–92°C、中焙 88–90°C、中深焙 85–88°C。
-- 卡片使用薄荷底、邊框與 SVG 圖示；hover 上移、陰影加深、底色變白。
-- 下方深綠雙欄「如何解讀暮光咖啡豆包裝？」說明區，左側列出不加人工香精、人工剔瑕、單向排氣閥等品質主張；右側模擬產銷標籤，呈現 LOT、莊園、品種、海拔、處理、焙度、風味。
+- 暖紙色背景、兩欄排列，左側理念文字、右側規格表；860px 以下變單欄。
+- eyebrow `OUR PHILOSOPHY`。標題：「我們只挑選，經得起精準對待的豆子。」
+- 兩段內文：品牌以杯測及烘焙曲線雙重審核，強調風味可重複驗證；與中南美洲、東非小農合作，單一莊園、小批量進口並提供完整產地履歷。
+- 右欄 `<dl>` 規格卡，列項如下：
 
-### 4.4 商品目錄 `#beans-catalog`
-
-- 淺色背景、標題「熱門手沖咖啡豆系列」，文案說明 6 款中階豆皆為 200g、下單後新鮮烘焙直寄。
-- 篩選按鈕：全部精選豆 `all`、明亮花果調 `fruit`、堅果可可調 `nutty`、圓潤平衡調 `balanced`。
-- 商品卡桌面三欄，卡片包含照片與徽章、產地、名稱、描述、處理/焙度/海拔等四項規格、風味標籤、現價/劃線原價及加入購物車按鈕。照片高度 240px、`object-fit: cover`；hover 卡片上移及圖片放大。
-- 目前商品資料如下（價格均為新台幣）：
-
-| # | 商品 | 分類 | 價格 | 主要風味/定位 |
-|---|---|---|---:|---|
-| 1 | 衣索比亞 耶加雪菲 潔蒂普 G1 | fruit | 340（原價 400） | 水洗、淺中焙；檸檬草、柑橘、白茶、蜂蜜清甜；人氣冠軍 |
-| 2 | 瓜地馬拉 高地莊園 經典水洗花神 | nutty、balanced | 320（原價 380） | 中焙、低酸；烤堅果、牛奶巧克力、橙皮、焦糖 |
-| 3 | 巴西 摩吉安娜 黃波旁日曬 | nutty | 280（原價 340） | 中焙、低酸；榛果花生、黑巧克力、黑糖 |
-| 4 | 哥斯大黎加 蜜處理（卡片文案所示） | fruit、balanced | 360（原價 420） | 蜜處理、甜感及果香取向 |
-| 5 | 印尼 蘇門答臘 綠寶石曼特寧 G1 | nutty | 340（原價 400） | 濕刨法、中深焙；杉木、黑巧克力、甘草，醇厚 |
-| 6 | 暮光經典日常手沖・靜謐之境 | balanced | 260（原價 320） | 耶加雪菲與瓜地馬拉拼配；焦糖太妃、柑橘、杏仁，日常配方 |
-
-> 第 4 款的完整名稱與各欄細節應以 `index.html` 對應商品卡為準；修改商品時需同步檢查篩選分類與 `addToCart()` 參數。
-
-### 4.5 手沖計算器 `#pour-calc`
-
-- 淺色主題區塊，左側互動計算卡，右側三張步驟卡；1024px 以下改單欄。
-- 咖啡粉量 number input 預設 15g、min 10、max 40；粉水比選項 1:15（預設）、1:14、1:16。
-- 計算公式：總水量 `Math.round(dose × ratio)` ml；悶蒸水量 `Math.round(dose × 2)` ml。輸入或選項變更即時計算。
-- 初始顯示 225ml 總水量、30ml 悶蒸水量。
-- 右側依序說明悶蒸 30–35 秒、前段繞圈注水至總量 60%、後段補水並避開尾段木質雜味。
-- 輸入值為空或解析失敗時以 15 作為 fallback；HTML min/max 有限制提示但 JS 未額外 clamp 輸入值。
-
-### 4.6 初嚐探索組 `#starter-flight`
-
-- 促銷模組使用深綠/金色視覺，主內容與價格卡並排；1024px 以下堆疊。
-- 文案介紹耶加雪菲、瓜地馬拉、巴西黃波旁、經典特調各 100g，共 4 包探索組。
-- 優惠碼 `TWILIGHT80`，首購折 NT$80；「複製優惠碼」呼叫 Clipboard API。
-- 清單列出 4 款現烘豆、沖煮指南與風味輪、滿額免運、7 天風味不滿意退換保證。
-- 禮盒現價 NT$599、原價 NT$760，顯示限時 78 折；下單 48 小時排單現烘出貨文案；按鈕將禮盒加入購物車。
-
-### 4.7 評價 `#reviews`
-
-- 標題「手沖愛好者真實好評回饋」，輔以 3,000+ 杯居家手沖文案。
-- 三張評價卡，均顯示五星、顧客照片、姓名及身份：王小姐 Emily（上班族、回購耶加雪菲）、劉先生 Chris（重視產區資訊與瓜地馬拉豆）、黃先生 Ray（工程師、推薦日常配方）。
-- 桌面三欄，768px 以下單欄；卡片含顧客頭像及文字評價。
-
-### 4.8 FAQ `#faq`
-
-- 淺色區塊，四題：中階豆與競標豆差異、養豆/保存、代客研磨、運費/到貨時間。
-- 回答內容包含：中階豆重視平衡與性價比；烘焙後第 4–7 天開始飲用、開封後 30–45 天內飲完；可備註手沖中細研磨；滿 NT$800 免運、未滿運費 NT$65，48 小時內排烘出貨、出貨後約 2–3 工作天送達。
-- 初始第一題展開；點擊題頭會收合其他題目，同題再次點擊可全部收合。
-- 題頭目前為可點擊 `div`，不是原生 button。
-
-### 4.9 Footer `#contact`
-
-- 四欄桌面版：品牌簡介與手工剔瑕主張、咖啡豆系列連結、手沖小學堂連結、電子報訂閱與聯絡資訊。
-- 聯絡資訊：台北市大安區溫州街 22 號（暮光概念烘豆所）、`hello@twilightcoffee.com.tw`。
-- 電子報欄位 `#newsEmail` 為 email input；訂閱按鈕執行前端格式簡查與成功提示。
-- Footer 底部顯示 ©2026、作業用途文字、學號 11515156、學生陳孟宣及規格名稱。
-
-## 5. 互動與狀態規格
-
-### 5.1 購物車
-
-- 初始 cart 有兩項：耶加雪菲 G1 200g NT$340 ×1、瓜地馬拉花神 200g NT$320 ×1；初始件數 2、小計 NT$660。
-- 點導覽購物車開啟右側抽屜與全頁遮罩；點遮罩或關閉鈕關閉。抽屜內商品由 `renderCart()` 依 cart 動態產生。
-- 每項提供加減數量及刪除；數量降至 0 時直接移除。頂端 badge 顯示總件數，底部顯示小計。
-- 未滿 NT$800 顯示距免運差額；達門檻顯示免運狀態。空車顯示空購物車訊息、小計 0。
-- 加入購物車會依商品名稱部分比對既有項目並增加數量，否則新建項目；每次操作以 Toast 提示。
-- 結帳空車時使用 alert；非空時關閉抽屜並開啟完成示意 modal。modal 使用固定示例訂單編號；按完成會關閉 modal 並清空購物車。
-- 這是純前端流程，無持久化、庫存檢查、地址、金流、實際下單或真實訂單編號。
-
-### 5.2 其他 JavaScript 功能
-
-| 函式 | 現行行為 |
+| 規格欄位 | 顯示值 |
 |---|---|
-| `renderCart()` | 產生購物車 HTML，更新 badge、小計與免運提示 |
-| `updateQty(index, delta)` | 調整數量，低於等於 0 移除，再重繪 |
-| `removeItem(index)` | 刪除商品並顯示 Toast |
-| `addToCart(name, price, img)` | 合併或新增商品，重繪並顯示 Toast |
-| `openCart()` / `closeCart()` | 切換遮罩和購物車抽屜 active 狀態 |
-| `checkoutOrder()` | 空車警告；非空顯示結帳示意視窗 |
-| `closeOrderModal()` | 關閉示意視窗並清空購物車 |
-| `showToast(msg)` | 顯示操作提示 2.5 秒後隱藏 |
-| `copyCoupon()` | 嘗試複製固定優惠碼 `TWILIGHT80`，成功或失敗時提示 |
-| `subscribeNewsletter()` | 只檢查輸入是否含 `@`；顯示成功提示並清空欄位，沒有真正訂閱 |
-| `filterProducts(cat, btn)` | 設定 active 篩選按鈕，按商品 `data-category` 顯示或隱藏卡片 |
-| `calculateBrew()` | 計算總注水量及粉重兩倍的悶蒸水量 |
-| `toggleFaq(header)` | 一次只展開一題，支援全部收合 |
+| 豆源模式 | 單一莊園直採 |
+| 烘焙批量 | 5kg / 批，每週兩烘 |
+| 杯測標準 | SCA 86 分以上 |
+| 建議賞味期 | 烘焙後 30 天內 |
+| 沖煮建議 | 隨包附贈參數卡 |
 
-頁面載入時呼叫 `renderCart()`、`calculateBrew()`。Toast 及購物車內容以 `innerText`/`innerHTML` 更新；商品資訊由程式模板插入購物車 DOM。
+- 規格卡底色略深於紙色、淺褐色框線；每列等寬字體、上下內距 14px、底部細線，欄位與值左右對齊。
 
-## 6. 響應式規格
+### 4.4 沖煮藍圖 `#process`
 
-### 1024px 以下
+- 深藍背景搭配同 Hero 的 44px 方格線、紙色文字。
+- 標題區眉標 `THE BLUEPRINT`，標題「五個步驟,決定一杯咖啡的誠實度。」
+- 下方五步驟水平排列，以頂部線與直向分隔線形成規格表；每步包含編號/英文動詞、標題、說明、金色參數：
 
-- Hero 轉單欄置中，描述與 CTA 置中，統計區限制最大寬 500px，推薦卡最大寬 440px。
-- 教育卡、包裝指南、計算區及促銷卡改單欄；促銷卡縮小 padding。
-- 商品網格改兩欄；Footer 改兩欄。
+| 序號 | 步驟 | 說明 | 參數 |
+|---|---|---|---|
+| 01 / WEIGH | 秤重 | 電子秤量測粉與水，誤差控制於 0.1 克內 | 粉量 15g |
+| 02 / GRIND | 研磨 | 中細研磨、顆粒均勻，避免過度萃取雜味 | 中細 / 白糖顆粒感 |
+| 03 / BLOOM | 悶蒸 | 小水量喚醒咖啡粉並釋放二氧化碳 | 30 秒 |
+| 04 / POUR | 注水 | 分三段緩慢注水，避免水流沖刷濾紙邊緣 | 3 段式 / 細口壺 |
+| 05 / EXTRACT | 萃取 | 控制總時間與萃取率，呈現乾淨有層次風味 | 2:45 / 萃取率 20% |
 
-### 768px 以下
+- 960px 以下改兩欄；560px 以下改單欄。
 
-- 隱藏主導覽連結（沒有行動版替代導覽）。
-- 商品網格、評價網格、Footer 改單欄；促銷 checklist 改單欄。
+### 4.5 本季精選豆單 `#beans`
 
-未定義更窄的專用斷點；section 垂直間距仍為 95px。需要在手機寬度特別確認長標籤、標籤視覺 mock、按鈕與商品內容不會擠壓或溢位。
+- 暖紙色底。標題眉標 `THIS SEASON'S SELECTION`、主標「本季精選豆單」。
+- 三款商品卡片，無商品圖片、無購買按鈕；每張以產區/處理法標籤、中文品名、產地/海拔、風味文字及建議比例/價格組成。
+- 桌面三欄，卡片間距 2px 並以淺褐色作格線；卡片為 flex column，底部 meta 固定靠下。900px 以下兩欄，600px 以下單欄。
+
+| 標籤 | 品名 | 產地/海拔 | 風味描述 | 建議比例 | 價格 |
+|---|---|---|---|---|---:|
+| ETHIOPIA · WASHED | 耶加雪菲 G1 | Yirgacheffe · 1,950m | 佛手柑、茉莉花香、清亮檸檬酸質；適合花香調手沖入門者 | 1:16 | NT$480 |
+| PANAMA · NATURAL | 藝伎 日曬 | Boquete · 1,750m | 熱帶水果與紅酒發酵感、層次豐富；沖煮曲線講究 | 1:15 | NT$720 |
+| COLOMBIA · HONEY | 薇拉小農蜜處理 | Huila · 1,850m | 焦糖甜感厚實、尾段核果香氣，穩定耐沖、適合日常 | 1:15.5 | NT$460 |
+
+### 4.6 顧客回饋 `#quote`
+
+- 背景為 `--paper-dim`，中央置中，最大寬度 760px。
+- 以 Fraunces 大字呈現單則 blockquote：「以前覺得手沖很玄,直到看到他們給的參數卡,才知道原来每一杯背後都有邏輯可循。」
+- 引言署名：「── 店內常客,週末手沖體驗課參加者」，使用黃銅色等寬字。
+
+### 4.7 預約 CTA `#cta`
+
+- 深藍黑背景、置中淺色文字。標題「預約你的手沖時刻」；說明每週六、日開放體驗課，現場帶訪客讀懂第一張沖煮藍圖。
+- Email 表單最大寬 420px，輸入欄及黃銅色提交按鈕連成一組。Email input 有 `type="email"`、`required`、`aria-label="Email"`。
+- 提交事件 inline 阻止預設送出，不呼叫 API；按鈕文字改為「已收到,我們會盡快聯繫」。輸入欄不清空，也沒有重置按鈕或成功訊息區。
+
+### 4.8 Footer
+
+- 深藍黑底，頂部藍色透明分隔線，桌面三欄、700px 以下單欄。
+- 第一欄：品牌名稱 `藍圖咖啡 BLUEPRINT COFFEE`、標語「用可被驗證的方式,沖出誠實的一杯咖啡。」、地址「台北市大安區手沖街 92 號」、營業時間「週三至週日 11:00–19:00」。
+- 第二欄「探索」：品牌故事、沖煮藍圖、精選豆單錨點連結。
+- 第三欄「聯繫我們」：預約體驗課連結、`mailto:hello@blueprintcoffee.tw`、Instagram `@blueprint.coffee`（目前連至 `#top`）。
+- 底部版權文字：`© 2026 BLUEPRINT COFFEE LAB.` 與 `ALL BREWS ARE MEASURED.`，IBM Plex Mono、可換行排列。
+
+## 5. 互動行為
+
+### 5.1 行動版導覽
+
+- `#navToggle` 點擊時切換 `#navLinks` 的 `.open` class。
+- 同步將按鈕的 `aria-expanded` 設成目前開啟狀態 true/false。
+- 點擊任一導覽連結後移除 `.open` 並將 `aria-expanded` 重設為 false。
+- CSS 以 `max-height:0` 到 `320px` 動畫展開；選單採 absolute 定位於導覽列下方。
+
+### 5.2 捲動顯示動畫
+
+- `.reveal` 初始為透明並向下位移 18px，轉場 0.7 秒。
+- 若瀏覽器支援 IntersectionObserver 且使用者未設定 reduced motion，觀察 `.reveal` 元素；進入視窗 15% 後加 `.in` 並停止觀察。
+- 若不支援 IntersectionObserver 或使用者偏好減少動態，直接將 `.in` 加到全部元素。
+- `prefers-reduced-motion: reduce` 下取消 reveal 動畫、讓 HTML 使用非平滑捲動。
+- `.blueprint-plate`、品牌理念文字/規格表、流程標題/步驟、豆單、引言及 CTA 內容均使用 reveal class。
+
+## 6. 響應式斷點摘要
+
+| 斷點 | 行為 |
+|---|---|
+| `max-width: 960px` | 沖煮五步驟改兩欄；奇數/偶數步驟調整分隔線 |
+| `max-width: 900px` | Hero 改單欄；豆單改兩欄 |
+| `max-width: 860px` | 導覽改行動選單；品牌理念改單欄 |
+| `max-width: 700px` | Footer 改單欄 |
+| `max-width: 600px` | 豆單改單欄 |
+| `max-width: 560px` | 沖煮步驟改單欄 |
+
+頁面通用容器左右 padding 為 32px；Hero 格線容器也採 32px。需要在極窄螢幕檢查 Logo 中英文字與選單按鈕是否擠壓，以及 SVG 圖面縮放後的標註可讀性。
 
 ## 7. 無障礙與已知限制
 
-- 已有 `lang`、viewport、description；商品/評價照片有 alt；購物車開啟按鈕有 `aria-label`；計算器欄位使用 label-for 關聯。
-- 全域 button 設 `outline: none`，沒有通用 `:focus-visible` 替代焦點樣式；FAQ 使用可點擊 div，鍵盤與 ARIA 狀態不足。
-- 購物車抽屜與 modal 未提供完整 dialog 語意、焦點管理、Escape 關閉或背景捲動鎖定；Toast 沒有 live region。
-- Google Fonts 和 Unsplash 圖片依賴網路，沒有本地資源 fallback。
-- 電子報成功僅為前端模擬；優惠碼只做複製，不會於購物車或結帳折抵；物流、支付、退換承諾未串接外部服務。
-- 商品篩選只控制顯示，不會更新 URL 或提供結果數量。
-- JS 使用 inline onclick 與全域函式；購物車項目以 template literal 組 HTML，若資料將來改由使用者或外部 API 提供，應避免未跳脫內容直接插入 `innerHTML`。
+- 已提供 `lang="zh-Hant"`、viewport、語意 header/nav/section/footer、V60 SVG 的 role 與 aria-label、表單欄位 aria-label、必填與 email 型別驗證、行動選單 aria-expanded、按鈕 focus-visible 樣式及 reduced-motion 支援。
+- 行動選單沒有 Escape 鍵關閉、焦點移動/陷阱或選單外點擊關閉；按鈕名稱固定為「開啟選單」，開啟後未切換成「關閉選單」。
+- CTA 表單只在瀏覽器端改按鈕文字，沒有寄信、預約資料儲存、格式錯誤自訂提示或伺服器回覆狀態。
+- Google Fonts 仰賴網路，雖有 generic fallback；其餘圖像為 inline SVG，沒有遠端圖片相依。
+- 頁面無商品購物車、價格選項、篩選器或實際電商功能；豆單是靜態展示。
+- CSS 的 `header` sticky 規則作用於唯一外層 header（導覽），Hero 本身是 section，不會固定。
+- 文案標點混用半形逗號及全形中文標點，後續如需統一編輯風格，可明確制定全站標點規則。
 
 ## 8. 修改定位
 
-| 修改內容 | 修改位置 |
+| 修改需求 | 位置 |
 |---|---|
-| SEO、標題、字型載入 | `<head>` 的 meta、title、Google Fonts link |
-| 色彩、字體、陰影、圓角、共用寬度 | `<style>` 的 `:root` 及全域規則 |
-| 公告、導覽文案與錨點 | `.top-bar`、`nav#navbar` HTML |
-| Hero 文案、圖片及推薦商品 | `.hero` CSS 與 `header.hero` HTML |
-| 咖啡知識與包裝樣本 | `section#beans-guide` |
-| 商品、價格、分類和圖片 | `section#beans-catalog` 的 `.product-card`；同步檢查 onclick 參數 |
-| 篩選分類 | `.filter-tab` 與各商品 `data-category`、`filterProducts()` |
-| 粉水比公式/選項 | `#coffeeDose`、`#brewRatio`、`calculateBrew()` |
-| 探索組與優惠碼 | `#starter-flight`、加入購物車參數、`copyCoupon()` |
-| 免運門檻 | `renderCart()` 中 800 數值，以及頁面公告、FAQ 等靜態文案 |
-| FAQ | `section#faq` HTML 與 `toggleFaq()` |
-| Footer、聯絡、訂閱 | `footer#contact` 與 `subscribeNewsletter()` |
-| 購物車與結帳示意 | `#cartDrawer`、`#orderModal` 及購物車函式 |
-| 手機導覽/鍵盤可用性 | 響應式 CSS、FAQ 語意與焦點樣式 |
+| 網頁語言、標題、字型 | `<head>` 的 lang、title、Google Fonts link |
+| 品牌色與最大內容寬度 | CSS `:root` |
+| 導覽項目、手機選單 | `<header><nav>`、`.nav-links`、`#navToggle` 及其 click handler |
+| Hero 文案/CTA | `section#top` HTML；背景格線由 `.hero` CSS 控制 |
+| V60 技術圖及參數標註 | `.blueprint-plate` 內 inline SVG |
+| 品牌理念/規格表 | `section#about` |
+| 五個沖煮步驟 | `section#process` 的 `.step` 元素 |
+| 商品名稱/風味/價格/比例 | `section#beans` 的 `.bean-card` |
+| 顧客引言 | `section#quote` |
+| 預約表單行為 | `section#cta` form 的 inline onsubmit |
+| 地址/營業時間/Email/社群 | `footer` 的 `.footer-grid` |
+| 入場顯示動畫 | `.reveal`/`.reveal.in` CSS 與 IntersectionObserver script |
+| 響應式版面 | 各 CSS `@media` 區塊 |
 
-## 9. 後續驗收清單
+## 9. 修改後驗收清單
 
-- [ ] 頁面使用繁體中文、品牌名稱與頁面標題一致，錨點皆可定位。
-- [ ] 內容順序符合公告、導覽、Hero、知識、商品、計算器、探索組、評價、FAQ、Footer、購物車/提示層。
-- [ ] 商品卡共六款，四種篩選分類正確顯示相符商品。
-- [ ] 初始購物車為 2 件、NT$660；增減/移除後件數、小計與 NT$800 免運提示同步更新。
-- [ ] 15g、1:15 初始結果為 225ml 總水、30ml 悶蒸水；變更輸入後即時更新。
-- [ ] 優惠碼複製有回饋；電子報空白/無效輸入有警告，有效輸入只顯示前端成功提示。
-- [ ] FAQ 初始第一題展開，至多一題同時展開。
-- [ ] 空購物車結帳有警告；非空結帳顯示示意 modal，完成後清空；不得視為真實訂單。
-- [ ] 1024px、768px 及窄手機寬度檢查欄數、導覽隱藏、文字換行和溢位。
-- [ ] 以鍵盤檢查焦點狀態；若修改互動元件，補足按鈕語意、ARIA、對話框焦點及 Escape 行為。
+- [ ] 頁面識別為 Blueprint Coffee，語言、Title 及品牌主張一致。
+- [ ] 錨點 `#top/#about/#process/#beans/#quote/#cta` 均存在並由導覽或 CTA 正確連結。
+- [ ] 桌面導覽 sticky；860px 以下行動選單可開關，`aria-expanded` 狀態與選單一致，點選連結後收合。
+- [ ] Hero 保持藍圖格線、主張文案、雙 CTA 和可讀的 V60 SVG 參數圖；900px 以下改單欄。
+- [ ] 品牌規格表共五項；沖煮流程共五步；商品豆單共三款且名稱、產區、比例與價格正確。
+- [ ] 900/860/700/600/560px 斷點下各區欄數與選單狀態符合規格。
+- [ ] CTA Email 欄位可使用瀏覽器原生 email/required 驗證；提交只顯示前端示意文字，不應誤判為已完成實際預約。
+- [ ] reduced-motion 偏好下無 reveal 位移動畫並停用平滑捲動；一般模式下元素進入視窗後顯示。
+- [ ] 以鍵盤測試按鈕焦點樣式、選單與表單操作；手機寬度檢查文字、參數 SVG 及 Footer 不溢位。
