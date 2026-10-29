@@ -88,13 +88,6 @@ body
 - 三個數據：NT$280+、100% 當季新鮮採收履歷豆、48hr 排程鮮烘快速宅配。
 - 右側推薦卡：衣索比亞耶加雪菲潔蒂普 G1、水洗、淺中焙、海拔 1,950m；檸檬草、柑橘、白茶、高性價比；NT$340/200g，含加入購物車按鈕。
 - 卡片有玻璃模糊效果、金色浮動徽章；hover 上移、圖片放大及邊框轉金。
- **右欄圖片**：不使用 CSS 插畫，使用既有圖片
-- 檔案位置
-- `images\hero.jpg`
-- 使用 `<img>` 元素顯示
-- 圖片寬度：400px
-- 圖片高度：300px
-- 
 
 ### 4.3 咖啡知識 `#beans-guide`
 
@@ -121,12 +114,6 @@ body
 | 6 | 暮光經典日常手沖・靜謐之境 | balanced | NT$260（320） | 中焙拼配；焦糖太妃、柑橘、烤杏仁、平衡 |
 
 商品圖片皆為 Unsplash 外部 URL；購物車加入資料由按鈕 inline `addToCart(name, price, img)` 提供。篩選依 `data-category` 字串是否包含所選分類。
-**影片崁入**
-
-- 使用 `<iframe>` 元素顯示
-- Youtube編號：hMOYa4EBntI
-- 寬度：560px
-- 高度：315px
 
 ### 4.5 粉水比計算器 `#pour-calc`
 
@@ -154,9 +141,9 @@ body
 ### 4.9 Footer `#contact`
 
 - 桌面四欄：品牌描述及手工剔瑕主張；咖啡豆系列連結；手沖小學堂連結；訂閱風味周報、聯絡資料。
-- 訂閱欄位為 email，按鈕呼叫 `subscribeNewsletter()`；Footer 聯絡地址台北市大安區溫州街 22 號、`hello@twilightcoffee.com.tw`。
+- 訂閱欄位為 email，按鈕呼叫 `subscribeNewsletter()`；Footer 聯絡地址台中市西屯區僑光路 100 號、`hello@twilightcoffee.com.tw`。
 - 底部顯示 ©2026、作業用途、學號 11515156、學生陳孟宣及規格說明。
-- 地址動作：點擊 台中市西屯區僑光路 100 號 時，連結至 Google Maps：https://www.google.com/maps/search/?api=1&query=僑光科技大學
+- 地址動作：點擊台中市西屯區僑光路 100 號 時，連結至 Google Maps：https://www.google.com/maps/search/?api=1&query=僑光科技大學
 
 ### 4.10 購物車與狀態層
 
@@ -185,6 +172,7 @@ body
 | `toggleFaq(header)` | 控制單題展開/收合 |
 
 初始化執行 `renderCart()`、`calculateBrew()`。商品卡 onclick、FAQ onclick 為 inline handler；購物車清單以 template literal 建立 HTML。
+
 ## 6. 響應式規格
 
 - `max-width:1024px`：Hero 置中單欄，教育卡及標籤指南單欄，商品兩欄，計算器及促銷卡單欄，Footer 兩欄。
