@@ -1,8 +1,8 @@
 # 期末上台報告(20%)
-- 學號：
-- 姓名：
-- 信箱：
-- 簡報連結：
+- 學號：11515156
+- 姓名：陳孟宣
+- 信箱：a26933225@gmail.com
+- 簡報連結：(https://canva.link/8qyj09fldltblww)
 
 ## 內容規範
 1. 書面報告繳交至 GitHub Repo /WebSpec_學號/reports/report2.md
